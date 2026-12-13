@@ -1,15 +1,30 @@
 {
     "name": "abdur-rahaman/laravel-pagebuilder",
     "description": "Elementor-style visual page builder for Laravel applications",
-    "version": "1.0",
+    "version": "1.0.0",
     "type": "library",
     "license": "MIT",
     "authors": [
         {
-            "name": "Md Abdur Rahaman",
+            "name": "Abdur Rahaman",
             "email": "abdur.babu84@gmail.com"
         }
     ],
+    "keywords": [
+        "laravel",
+        "pagebuilder",
+        "page-builder",
+        "elementor",
+        "visual-editor",
+        "drag-and-drop",
+        "cms",
+        "builder"
+    ],
+    "homepage": "https://github.com/abdur-rahaman/laravel-pagebuilder",
+    "support": {
+        "issues": "https://github.com/abdur-rahaman/laravel-pagebuilder/issues",
+        "source": "https://github.com/abdur-rahaman/laravel-pagebuilder"
+    },
     "require": {
         "php": "^8.2|^8.3|^8.4",
         "illuminate/support": "^11.0|^12.0|^13.0",
@@ -54,20 +69,5 @@
     "scripts": {
         "test": "vendor/bin/phpunit",
         "pint": "vendor/bin/pint"
-    },
-    "keywords": [
-        "laravel",
-        "pagebuilder",
-        "page-builder",
-        "elementor",
-        "visual-editor",
-        "drag-and-drop",
-        "cms",
-        "builder"
-    ],
-    "homepage": "https://github.com/abdur-rahaman/laravel-pagebuilder",
-    "support": {
-        "issues": "https://github.com/abdur-rahaman/laravel-pagebuilder/issues",
-        "source": "https://github.com/abdur-rahaman/laravel-pagebuilder"
     }
 }
