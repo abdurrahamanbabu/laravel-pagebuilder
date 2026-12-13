@@ -1,17 +1,19 @@
 <?php
 
-declare(strict_types=1);
+declare (strict_types = 1);
 
 namespace AbdurRahaman\PageBuilder\Http\Controllers\Admin;
 
 use AbdurRahaman\PageBuilder\Models\Page;
 use AbdurRahaman\PageBuilder\Services\AssetManager;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 
 class AssetController extends Controller
 {
+    use AuthorizesRequests;
     public function __construct(
         protected AssetManager $assets
     ) {}

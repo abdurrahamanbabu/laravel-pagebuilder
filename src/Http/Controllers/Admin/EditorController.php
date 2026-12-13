@@ -1,21 +1,22 @@
 <?php
 
-declare(strict_types=1);
+declare (strict_types = 1);
 
 namespace AbdurRahaman\PageBuilder\Http\Controllers\Admin;
 
-use AbdurRahaman\PageBuilder\Actions\UpdatePageAction;
 use AbdurRahaman\PageBuilder\Actions\RenderPageAction;
+use AbdurRahaman\PageBuilder\Actions\UpdatePageAction;
 use AbdurRahaman\PageBuilder\Http\Requests\SaveEditorRequest;
 use AbdurRahaman\PageBuilder\Models\Page;
 use AbdurRahaman\PageBuilder\Services\WidgetManager;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\View\View;
 
 class EditorController extends Controller
 {
+    use AuthorizesRequests;
     public function __construct(
         protected WidgetManager $widgets
     ) {}
@@ -31,19 +32,19 @@ class EditorController extends Controller
             'page'    => $page,
             'widgets' => $this->getEditorWidgets(),
             'config'  => [
-                'saveUrl'       => route('pagebuilder.pages.save-content', $page),
-                'publishUrl'    => route('pagebuilder.pages.publish', $page),
-                'previewUrl'    => route('pagebuilder.pages.preview', $page),
-                'pagesUrl'      => route('pagebuilder.pages.index'),
-                'templatesUrl'  => route('pagebuilder.templates.index'),
+                'saveUrl'         => route('pagebuilder.pages.save-content', $page),
+                'publishUrl'      => route('pagebuilder.pages.publish', $page),
+                'previewUrl'      => route('pagebuilder.pages.preview', $page),
+                'pagesUrl'        => route('pagebuilder.pages.index'),
+                'templatesUrl'    => route('pagebuilder.templates.index'),
                 'saveTemplateUrl' => route('pagebuilder.pages.save-template', $page),
-                'revisionsUrl'  => route('pagebuilder.pages.revisions.index', $page),
-                'uploadUrl'     => route('pagebuilder.assets.upload'),
-                'csrfToken'     => csrf_token(),
-                'maxNesting'    => config('pagebuilder.editor.max_nesting', 20),
-                'autosave'      => config('pagebuilder.editor.autosave', 30),
-                'responsive'    => config('pagebuilder.editor.responsive', true),
-                'history'       => config('pagebuilder.editor.history', true),
+                'revisionsUrl'    => route('pagebuilder.pages.revisions.index', $page),
+                'uploadUrl'       => route('pagebuilder.assets.upload'),
+                'csrfToken'       => csrf_token(),
+                'maxNesting'      => config('pagebuilder.editor.max_nesting', 20),
+                'autosave'        => config('pagebuilder.editor.autosave', 30),
+                'responsive'      => config('pagebuilder.editor.responsive', true),
+                'history'         => config('pagebuilder.editor.history', true),
             ],
         ]);
     }
@@ -124,8 +125,8 @@ class EditorController extends Controller
         return [
             // Basic
             $this->placeholder('heading', 'Heading', 'basic', 'bi-type-h1', [
-                'title' => 'Add Your Heading',
-                'tag'   => 'h2',
+                'title'     => 'Add Your Heading',
+                'tag'       => 'h2',
                 'alignment' => 'left',
             ], true),
             $this->placeholder('text-editor', 'Text Editor', 'basic', 'bi-text-left', [
@@ -188,7 +189,7 @@ class EditorController extends Controller
                 'tabs' => [],
             ]),
             $this->placeholder('toggle', 'Toggle', 'advanced', 'bi-toggle-on', [
-                'title' => 'Toggle Title',
+                'title'   => 'Toggle Title',
                 'content' => '',
             ]),
             $this->placeholder('counter', 'Counter', 'advanced', 'bi-123', [
@@ -243,10 +244,10 @@ class EditorController extends Controller
                     'mobile'  => [],
                 ],
                 'advanced' => [
-                    'css_id'       => null,
-                    'css_classes'  => [],
-                    'attributes'   => [],
-                    'visibility'   => [
+                    'css_id'      => null,
+                    'css_classes' => [],
+                    'attributes'  => [],
+                    'visibility'  => [
                         'desktop' => true,
                         'tablet'  => true,
                         'mobile'  => true,
@@ -265,10 +266,10 @@ class EditorController extends Controller
 
         foreach ($defaults as $key => $value) {
             $type = match (true) {
-                is_bool($value)   => 'toggle',
-                is_int($value)    => 'number',
-                is_array($value)  => 'repeater',
-                default           => 'text',
+                is_bool($value)  => 'toggle',
+                is_int($value)   => 'number',
+                is_array($value) => 'repeater',
+                default          => 'text',
             };
 
             if (in_array($key, ['content', 'html', 'text'], true)) {
@@ -290,7 +291,7 @@ class EditorController extends Controller
                 'type'    => $type,
                 'default' => $value,
                 'options' => match ($key) {
-                    'tag' => [
+                    'tag'       => [
                         ['value' => 'h1', 'label' => 'H1'],
                         ['value' => 'h2', 'label' => 'H2'],
                         ['value' => 'h3', 'label' => 'H3'],
@@ -303,11 +304,11 @@ class EditorController extends Controller
                         ['value' => 'center', 'label' => 'Center'],
                         ['value' => 'right', 'label' => 'Right'],
                     ],
-                    'width' => [
+                    'width'     => [
                         ['value' => 'boxed', 'label' => 'Boxed'],
                         ['value' => 'full', 'label' => 'Full Width'],
                     ],
-                    default => null,
+                    default     => null,
                 },
             ];
         }

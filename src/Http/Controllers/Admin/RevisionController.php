@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare (strict_types = 1);
 
 namespace AbdurRahaman\PageBuilder\Http\Controllers\Admin;
 
@@ -9,6 +9,7 @@ use AbdurRahaman\PageBuilder\Actions\SaveRevisionAction;
 use AbdurRahaman\PageBuilder\Models\Page;
 use AbdurRahaman\PageBuilder\Models\PageRevision;
 use AbdurRahaman\PageBuilder\Services\CacheService;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -18,13 +19,14 @@ use Illuminate\View\View;
 
 class RevisionController extends Controller
 {
+    use AuthorizesRequests;
     public function __construct(
         protected SaveRevisionAction $saveRevision,
         protected RenderPageAction $renderPage,
         protected CacheService $cache
     ) {}
 
-    public function index(Page $page): View|JsonResponse
+    public function index(Page $page): View | JsonResponse
     {
         $this->authorize('view', $page);
 
@@ -32,7 +34,7 @@ class RevisionController extends Controller
 
         if (request()->expectsJson()) {
             return response()->json([
-                'revisions' => $revisions->map(fn (PageRevision $r) => [
+                'revisions' => $revisions->map(fn(PageRevision $r) => [
                     'id'         => $r->id,
                     'note'       => $r->note,
                     'user'       => $r->user?->name ?? 'System',
@@ -53,9 +55,9 @@ class RevisionController extends Controller
         abort_unless($revision->page_id === $page->id, 404);
 
         return response()->json([
-            'id'      => $revision->id,
-            'content' => $revision->content,
-            'note'    => $revision->note,
+            'id'         => $revision->id,
+            'content'    => $revision->content,
+            'note'       => $revision->note,
             'created_at' => $revision->created_at?->toIso8601String(),
         ]);
     }
@@ -63,7 +65,7 @@ class RevisionController extends Controller
     /**
      * Restore a revision as the current page content.
      */
-    public function restore(Request $request, Page $page, PageRevision $revision): JsonResponse|RedirectResponse
+    public function restore(Request $request, Page $page, PageRevision $revision): JsonResponse | RedirectResponse
     {
         $this->authorize('update', $page);
         abort_unless($revision->page_id === $page->id, 404);
@@ -72,7 +74,7 @@ class RevisionController extends Controller
             // Snapshot current state before restore
             $this->saveRevision->execute($page, $request->user()?->id, 'Before restoring revision #' . $revision->id);
 
-            $page->content = $revision->content;
+            $page->content          = $revision->content;
             $page->rendered_content = null;
             $page->save();
 

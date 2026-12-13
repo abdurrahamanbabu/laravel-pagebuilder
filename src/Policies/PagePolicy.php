@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types=1);
+declare (strict_types = 1);
 
 namespace AbdurRahaman\PageBuilder\Policies;
 
@@ -20,41 +20,49 @@ class PagePolicy
 
     public function viewAny(?Authenticatable $user): bool
     {
-        return $user !== null;
+
+        return $user != null;
     }
 
     public function view(?Authenticatable $user, Page $page): bool
     {
-        return $user !== null;
+
+        return $user != null;
     }
 
     public function create(?Authenticatable $user): bool
     {
-        return $user !== null;
+
+        return $user != null;
     }
 
     public function update(?Authenticatable $user, Page $page): bool
     {
-        return $user !== null;
+
+        return $user != null;
     }
 
     public function delete(?Authenticatable $user, Page $page): bool
     {
-        return $user !== null;
+
+        return $user != null;
     }
 
     public function publish(?Authenticatable $user, Page $page): bool
     {
+
         return $user !== null;
     }
 
     public function restore(?Authenticatable $user, Page $page): bool
     {
-        return $user !== null;
+
+        return $user != null;
     }
 
     public function forceDelete(?Authenticatable $user, Page $page): bool
     {
-        return $user !== null;
+
+        return $user != null;
     }
 }

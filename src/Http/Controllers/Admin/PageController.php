@@ -1,16 +1,17 @@
 <?php
 
-declare(strict_types=1);
+declare (strict_types = 1);
 
 namespace AbdurRahaman\PageBuilder\Http\Controllers\Admin;
 
 use AbdurRahaman\PageBuilder\Actions\CreatePageAction;
-use AbdurRahaman\PageBuilder\Actions\UpdatePageAction;
-use AbdurRahaman\PageBuilder\Actions\PublishPageAction;
 use AbdurRahaman\PageBuilder\Actions\DuplicatePageAction;
+use AbdurRahaman\PageBuilder\Actions\PublishPageAction;
+use AbdurRahaman\PageBuilder\Actions\UpdatePageAction;
 use AbdurRahaman\PageBuilder\Http\Requests\StorePageRequest;
 use AbdurRahaman\PageBuilder\Http\Requests\UpdatePageRequest;
 use AbdurRahaman\PageBuilder\Models\Page;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -18,6 +19,7 @@ use Illuminate\View\View;
 
 class PageController extends Controller
 {
+    use AuthorizesRequests;
     public function __construct()
     {
         $this->authorizeResource(Page::class, 'page');
@@ -27,7 +29,7 @@ class PageController extends Controller
     {
         $pages = Page::query()
             ->search($request->get('q'))
-            ->when($request->get('status'), fn ($q, $status) => $q->where('status', $status))
+            ->when($request->get('status'), fn($q, $status) => $q->where('status', $status))
             ->latest()
             ->paginate(config('pagebuilder.pagination.per_page', 15))
             ->withQueryString();

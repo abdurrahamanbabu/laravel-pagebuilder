@@ -1,12 +1,13 @@
 <?php
 
-declare(strict_types=1);
+declare (strict_types = 1);
 
 namespace AbdurRahaman\PageBuilder\Http\Controllers\Admin;
 
 use AbdurRahaman\PageBuilder\Models\Page;
 use AbdurRahaman\PageBuilder\Models\PageTemplate;
 use AbdurRahaman\PageBuilder\Services\TemplateManager;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -15,6 +16,8 @@ use Illuminate\View\View;
 
 class TemplateController extends Controller
 {
+    use AuthorizesRequests;
+
     public function __construct(
         protected TemplateManager $templates
     ) {}
@@ -32,7 +35,7 @@ class TemplateController extends Controller
         ]);
     }
 
-    public function store(Request $request): JsonResponse|RedirectResponse
+    public function store(Request $request): JsonResponse | RedirectResponse
     {
         $this->authorize('create', Page::class);
 
@@ -44,7 +47,7 @@ class TemplateController extends Controller
             'is_global' => ['nullable', 'boolean'],
         ]);
 
-        $data['user_id'] = $request->user()?->id;
+        $data['user_id']   = $request->user()?->id;
         $data['is_global'] = (bool) ($data['is_global'] ?? false);
 
         $template = $this->templates->create($data);
@@ -79,11 +82,11 @@ class TemplateController extends Controller
         ]);
 
         $template = $this->templates->create([
-            'name'     => $data['name'],
-            'type'     => $data['type'],
-            'content'  => $data['content'],
-            'user_id'  => $request->user()?->id,
-            'is_global'=> false,
+            'name'      => $data['name'],
+            'type'      => $data['type'],
+            'content'   => $data['content'],
+            'user_id'   => $request->user()?->id,
+            'is_global' => false,
         ]);
 
         return response()->json([
@@ -109,7 +112,7 @@ class TemplateController extends Controller
         ]);
     }
 
-    public function destroy(PageTemplate $template): RedirectResponse|JsonResponse
+    public function destroy(PageTemplate $template): RedirectResponse | JsonResponse
     {
         $this->authorize('create', Page::class);
 
@@ -122,7 +125,7 @@ class TemplateController extends Controller
         return back()->with('success', 'Template deleted.');
     }
 
-    public function duplicate(PageTemplate $template): RedirectResponse|JsonResponse
+    public function duplicate(PageTemplate $template): RedirectResponse | JsonResponse
     {
         $this->authorize('create', Page::class);
 
