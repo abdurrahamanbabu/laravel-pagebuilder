@@ -1,7 +1,7 @@
 {
     "name": "abdur-rahaman/laravel-pagebuilder",
     "description": "Elementor-style visual page builder for Laravel applications",
-    "version": "1.0.0",
+    "version": "1.2.0",
     "type": "library",
     "license": "MIT",
     "authors": [
