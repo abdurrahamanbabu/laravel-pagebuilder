@@ -1,0 +1,229 @@
+/* Laravel Page Builder – Frontend widget styles */
+
+.pb-page { width: 100%; }
+
+.pb-page-empty {
+    padding: 48px 24px;
+    text-align: center;
+    color: #6b7280;
+}
+
+/* Visibility helpers */
+@media (min-width: 1025px) {
+    .pb-hide-desktop { display: none !important; }
+}
+@media (min-width: 768px) and (max-width: 1024px) {
+    .pb-hide-tablet { display: none !important; }
+}
+@media (max-width: 767px) {
+    .pb-hide-mobile { display: none !important; }
+    .pb-stack-mobile.pb-columns,
+    .pb-stack-mobile .pb-columns {
+        flex-direction: column !important;
+    }
+    .pb-stack-mobile .pb-column {
+        flex: 1 1 100% !important;
+    }
+}
+@media (max-width: 1024px) {
+    .pb-stack-tablet.pb-columns {
+        flex-direction: column !important;
+    }
+    .pb-stack-tablet .pb-column {
+        flex: 1 1 100% !important;
+    }
+}
+
+/* Buttons */
+.pb-btn {
+    display: inline-block;
+    padding: 10px 24px;
+    background: #5b4cdb;
+    color: #fff !important;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: 500;
+    border: none;
+    cursor: pointer;
+    line-height: 1.4;
+}
+.pb-btn:hover { opacity: .9; }
+.pb-btn-sm { padding: 6px 14px; font-size: 13px; }
+.pb-btn-md { padding: 10px 24px; }
+.pb-btn-lg { padding: 14px 32px; font-size: 17px; }
+
+/* Image */
+.pb-image img { max-width: 100%; height: auto; }
+.pb-image-placeholder {
+    background: #f3f4f6;
+    border: 1px dashed #d1d5db;
+    padding: 40px;
+    text-align: center;
+    color: #9ca3af;
+}
+
+/* Video */
+.pb-video iframe,
+.pb-video video { width: 100%; height: 100%; border: 0; }
+
+/* Accordion / Toggle */
+.pb-accordion-item,
+.pb-toggle {
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    margin-bottom: 8px;
+    overflow: hidden;
+}
+.pb-accordion-title,
+.pb-toggle-title {
+    padding: 14px 16px;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+    background: #f9fafb;
+}
+.pb-accordion-title::-webkit-details-marker,
+.pb-toggle-title::-webkit-details-marker { display: none; }
+.pb-accordion-body,
+.pb-toggle-body {
+    padding: 16px;
+    border-top: 1px solid #e5e7eb;
+}
+
+/* Tabs */
+.pb-tabs-nav {
+    display: flex;
+    gap: 4px;
+    border-bottom: 2px solid #e5e7eb;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+}
+.pb-tab-btn {
+    background: none;
+    border: none;
+    padding: 10px 16px;
+    font-weight: 600;
+    color: #6b7280;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -2px;
+}
+.pb-tab-btn.is-active {
+    color: #5b4cdb;
+    border-bottom-color: #5b4cdb;
+}
+.pb-tab-panel { display: none; }
+.pb-tab-panel.is-active { display: block; }
+
+/* Progress */
+.pb-progress { margin-bottom: 12px; }
+.pb-progress-label {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 6px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* Testimonials */
+.pb-testimonial {
+    padding: 24px;
+    background: #f9fafb;
+    border-radius: 8px;
+    margin-bottom: 16px;
+}
+.pb-testimonial-quote {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 12px;
+}
+.pb-testimonial-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+}
+
+/* Pricing */
+.pb-pricing-plan {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 28px 24px;
+    text-align: center;
+    min-width: 220px;
+    flex: 1 1 220px;
+    max-width: 320px;
+}
+.pb-pricing-plan.is-featured {
+    border-color: #5b4cdb;
+    box-shadow: 0 8px 24px rgba(91, 76, 219, .15);
+}
+.pb-pricing-price {
+    font-size: 2rem;
+    font-weight: 700;
+    margin: 12px 0;
+}
+.pb-pricing-price span {
+    font-size: 1rem;
+    font-weight: 400;
+    color: #6b7280;
+}
+.pb-pricing-features {
+    list-style: none;
+    padding: 0;
+    margin: 16px 0 24px;
+    text-align: left;
+}
+.pb-pricing-features li {
+    padding: 6px 0;
+    border-bottom: 1px solid #f3f4f6;
+}
+
+/* Team */
+.pb-team-name { margin: 12px 0 4px; }
+.pb-team-role { color: #6b7280; font-size: 14px; }
+
+/* Forms */
+.pb-form-group { margin-bottom: 14px; }
+.pb-form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 4px;
+    color: #374151;
+}
+.pb-form-control {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 14px;
+}
+.pb-form-control:focus {
+    outline: none;
+    border-color: #5b4cdb;
+    box-shadow: 0 0 0 3px rgba(91, 76, 219, .15);
+}
+
+/* Social */
+.pb-social-icons a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #f3f4f6;
+    color: #374151;
+}
+.pb-social-icons a:hover { background: #5b4cdb; color: #fff; }
+
+/* Map */
+.pb-google-map iframe { display: block; }
+.pb-map-placeholder {
+    background: #f3f4f6;
+    padding: 60px 20px;
+    text-align: center;
+    color: #9ca3af;
+}
